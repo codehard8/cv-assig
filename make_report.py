@@ -66,7 +66,7 @@ a1, a2 = pd.read_csv(R / "a1_summary.csv"), pd.read_csv(R / "a2_summary.csv")
 best_k = a1.loc[a1.accuracy_mean.idxmax(), "model"].split("=")[1]
 
 s = [P("Computer Vision Assignment 1 and 2: Image Classification (Pizza, Steak, Sushi)", TITLE),
-     P("Name: ____________________"), P("Roll No: ____________"),
+     P("Name: Sohail Ahmad"), P("Roll No: 23P-0053"),
      P("GitHub repository: https://github.com/codehard8/cv-assig"), Spacer(1, 6)]
 s += [P("1. Dataset and Evaluation", H)] + text["DATA"]
 s += [P("2. Assignment 1: Dense SIFT Bag of Words + Linear SVM", H)] + text["A1_METHOD"]
