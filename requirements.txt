@@ -11,4 +11,3 @@ matplotlib
 seaborn
 pillow
 jupyter
-jupytext

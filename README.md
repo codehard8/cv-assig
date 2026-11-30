@@ -96,16 +96,12 @@ The figures for the other four CNNs are in [`results/`](results/) (`a2_pos_neg_*
 ## Repository structure
 
 ```
-├── pizza_steak_sushi/             # dataset (train/ and test/, merged at load time)
-├── common.py                      # data loading, repeated stratified CV, metrics, plots
-├── assignment1_dsift_bow.py       # Assignment 1 (jupytext percent script)
-├── assignment1_dsift_bow.ipynb    # same, executed with outputs
-├── assignment2_cnn_features.py    # Assignment 2 (jupytext percent script)
-├── assignment2_cnn_features.ipynb # same, executed with outputs
-├── make_report.py                 # builds report.pdf from results/ + report_text.md
-├── report_text.md                 # report text
-├── report.pdf                     # final report
-├── results/                       # CSV summaries + all figures
+├── pizza_steak_sushi/   # dataset (train/ and test/, merged at load time)
+├── utils.py             # data loading, repeated stratified CV, metrics, plots
+├── a1_sift.ipynb        # Assignment 1: Dense SIFT BoW + Linear SVM
+├── a2_cnn.ipynb         # Assignment 2: pre-trained CNN features + Linear SVM
+├── report.pdf           # report
+├── results/             # CSV summaries and all figures
 └── requirements.txt
 ```
 
@@ -119,16 +115,11 @@ python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Run as plain scripts ...
-python assignment1_dsift_bow.py    # ~ 30-60 min on a laptop CPU (125 k-means fits)
-python assignment2_cnn_features.py # ~ 10 min on CPU, downloads the 5 models from Hugging Face
-
-# ... or open the notebooks
-jupyter notebook assignment1_dsift_bow.ipynb
-
-# Rebuild the PDF report from the results
-python make_report.py
+jupyter notebook
 ```
+
+Open `a1_sift.ipynb` or `a2_cnn.ipynb` and run all cells. Assignment 1 takes about 30-60 min on a laptop CPU
+(125 k-means fits). Assignment 2 takes about 10 min and downloads the 5 models from Hugging Face.
 
 Outputs (CSV tables and PNG figures) are written to `results/`. CNN features are cached as `results/feat_*.npy`,
 so re-running Assignment 2 skips extraction. Tested with Python 3.11, torch 2.2, timm 1.0, scikit-learn 1.9,
